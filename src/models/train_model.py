@@ -28,6 +28,11 @@ accuracy = rf_classifier.score(X_test, y_test)
 
 print(f"Model accuracy: {accuracy}")
 
+# Enregistrer le modèle dans le Model Store de BentoML
+model_ref = bentoml.sklearn.save_model("accidents_rf", rf_classifier)
+
+print(f"Modèle enregistré sous : {model_ref}")
+
 # test the model on a single observation
 test_data = X_test.iloc[[0]]
 
